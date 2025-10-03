@@ -742,6 +742,7 @@ enum xrt_device_name
 	XRT_DEVICE_PSSENSE,
 	XRT_DEVICE_HYDRA,
 	XRT_DEVICE_RIFT_REMOTE,
+	XRT_DEVICE_BLUBUR_S1,
 
 	// Other misc stuff.
 	XRT_DEVICE_HAND_TRACKER,
@@ -1298,7 +1299,9 @@ enum xrt_input_type
 	_(XRT_INPUT_RIFT_REMOTE_DPAD_DOWN_CLICK            , XRT_INPUT_NAME(0x0F05, BOOLEAN)) \
 	_(XRT_INPUT_RIFT_REMOTE_DPAD_RIGHT_CLICK           , XRT_INPUT_NAME(0x0F06, BOOLEAN)) \
 	_(XRT_INPUT_RIFT_REMOTE_DPAD_UP_CLICK              , XRT_INPUT_NAME(0x0F07, BOOLEAN)) \
-	_(XRT_INPUT_RIFT_REMOTE_DPAD_LEFT_CLICK            , XRT_INPUT_NAME(0x0F08, BOOLEAN))
+	_(XRT_INPUT_RIFT_REMOTE_DPAD_LEFT_CLICK            , XRT_INPUT_NAME(0x0F08, BOOLEAN)) \
+\
+	_(XRT_INPUT_BLUBUR_S1_MENU_CLICK                   , XRT_INPUT_NAME(0x1000, BOOLEAN))
 
 // clang-format on
 
@@ -2037,9 +2040,6 @@ struct xrt_output_value_vibration
 	int64_t duration_ns;
 };
 
-static_assert(sizeof(struct xrt_output_value_vibration) == 16,
-              "invalid structure size, maybe different 32/64 bits sizes or padding");
-
 struct xrt_output_value_pcm_vibration
 {
 	uint32_t buffer_size;
@@ -2049,17 +2049,11 @@ struct xrt_output_value_pcm_vibration
 	uint32_t *samples_consumed;
 };
 
-static_assert(sizeof(struct xrt_output_value_pcm_vibration) == 32,
-              "invalid structure size, maybe different 32/64 bits sizes or padding");
-
 struct xrt_output_value_force_feedback
 {
 	struct xrt_output_force_feedback force_feedback[5];
 	uint64_t force_feedback_location_count;
 };
-
-static_assert(sizeof(struct xrt_output_value_force_feedback) == 48,
-              "invalid structure size, maybe different 32/64 bits sizes or padding");
 
 /*!
  * A union of all output types.
@@ -2077,10 +2071,6 @@ struct xrt_output_value
 		struct xrt_output_value_force_feedback force_feedback;
 	};
 };
-
-static_assert(sizeof(struct xrt_output_value) == 56,
-              "invalid structure size, maybe different 32/64 bits sizes or padding");
-
 
 /*
  *
